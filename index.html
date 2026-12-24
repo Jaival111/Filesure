@@ -1,132 +1,136 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Company Search — FileSure</title>
-    <meta
-      name="description"
-      content="Search Indian companies by name, former name or company number — spelling mistakes and near-twin names handled."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a860b9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E"
-    />
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <a class="brand" href="./" aria-label="FileSure Company Search home">
-          <span class="brand-mark" aria-hidden="true">F</span>
-          <span class="brand-name">FileSure</span>
-          <span class="brand-divider" aria-hidden="true"></span>
-          <span class="brand-product">Company Search</span>
-        </a>
-        <p class="topbar-note">Official-style records for Indian companies &amp; LLPs</p>
-      </div>
-    </header>
 
-    <section class="hero">
-      <div class="container">
-        <h1>Find the right company,<br />even if the name isn&rsquo;t exact.</h1>
-        <p class="hero-sub">
-          Search by current name, former name or company number. Spelling
-          mistakes, missing suffixes and near-twin names are handled for you.
-        </p>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Company Search — FileSure</title>
+	<meta name="description"
+		content="Search Indian companies by name, former name or company number — spelling mistakes and near-twin names handled." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+		rel="stylesheet" />
+	<link rel="stylesheet" href="styles.css" />
+	<link rel="icon"
+		href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a860b9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+</head>
 
-        <div class="search-card">
-          <label class="search-label" for="search-input">Company name, former name or company number</label>
-          <div class="search-box">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
-              <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="Try &ldquo;Kaveria Trading&rdquo; or a company number…"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              aria-describedby="search-hint"
-            />
-            <button id="clear-search" class="clear-search" type="button" hidden>
-              Clear
-            </button>
-          </div>
-          <p id="search-hint" class="search-hint">
-            Results update as you type. Press <kbd>/</kbd> anywhere to jump to search.
-          </p>
+<body>
+	<header class="topbar">
+		<div class="container topbar-inner">
+			<a class="brand" href="./" aria-label="FileSure Company Search home">
+				<span class="brand-mark" aria-hidden="true">F</span>
+				<span class="brand-name">FileSure</span>
+				<span class="brand-divider" aria-hidden="true"></span>
+				<span class="brand-product">Company Search</span>
+			</a>
+			<p class="topbar-note">Official-style records for Indian companies &amp; LLPs</p>
+		</div>
+	</header>
 
-          <div class="examples" aria-label="Example searches">
-            <span class="examples-label">Try:</span>
-            <button type="button" class="chip example-chip" data-query="Kaveria Trading">
-              Kaveria Trading <span class="chip-note">misspelt</span>
-            </button>
-            <button type="button" class="chip example-chip" data-query="Everline Foods">
-              Everline Foods <span class="chip-note">former name</span>
-            </button>
-            <button type="button" class="chip example-chip" data-query="Manthan Logistics">
-              Manthan Logistics <span class="chip-note">near-twins</span>
-            </button>
-            <button type="button" class="chip example-chip" data-query="U63241UP2023PTC100000">
-              U63241UP2023PTC100000 <span class="chip-note">company no.</span>
-            </button>
-          </div>
-        </div>
+	<section class="hero">
+		<div class="container">
+			<h1>Find the right company,<br />even if the name isn&rsquo;t exact.</h1>
+			<p class="hero-sub">
+				Search by current name, former name or company number. Spelling
+				mistakes, missing suffixes and near-twin names are handled for you.
+			</p>
 
-        <dl class="stats" aria-label="Dataset summary">
-          <div><dt>Companies</dt><dd id="stat-companies">600</dd></div>
-          <div><dt>With former names</dt><dd id="stat-former">90</dd></div>
-          <div><dt>States covered</dt><dd id="stat-states">10</dd></div>
-          <div><dt>Active companies</dt><dd id="stat-active">—</dd></div>
-        </dl>
-      </div>
-    </section>
+			<div class="search-card">
+				<label class="search-label" for="search-input">Company name, former name or company number</label>
+				<div class="search-box">
+					<svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+						<path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+					</svg>
+					<input id="search-input" type="search"
+						placeholder="Try &ldquo;Kaveria Trading&rdquo; or a company number…" autocomplete="off"
+						autocapitalize="off" spellcheck="false" aria-describedby="search-hint" />
+					<button id="clear-search" class="clear-search" type="button" hidden>
+						Clear
+					</button>
+				</div>
+				<p id="search-hint" class="search-hint">
+					Results update as you type. Press <kbd>/</kbd> anywhere to jump to search.
+				</p>
 
-    <main class="container main">
-      <section class="filters" aria-label="Filters">
-        <div class="filter-group">
-          <label for="state-filter">State</label>
-          <select id="state-filter">
-            <option value="">All states</option>
-          </select>
-        </div>
-        <div class="filter-group filter-group-wide">
-          <span class="filter-label" id="status-label">Status</span>
-          <div class="status-chips" id="status-chips" role="group" aria-labelledby="status-label"></div>
-        </div>
-        <button id="clear-filters" class="clear-filters" type="button" hidden>
-          Clear filters
-        </button>
-      </section>
+				<div class="examples" aria-label="Example searches">
+					<span class="examples-label">Try:</span>
+					<button type="button" class="chip example-chip" data-query="Kaveria Trading">
+						Kaveria Trading <span class="chip-note">misspelt</span>
+					</button>
+					<button type="button" class="chip example-chip" data-query="Everline Foods">
+						Everline Foods <span class="chip-note">former name</span>
+					</button>
+					<button type="button" class="chip example-chip" data-query="Manthan Logistics">
+						Manthan Logistics <span class="chip-note">near-twins</span>
+					</button>
+					<button type="button" class="chip example-chip" data-query="U63241UP2023PTC100000">
+						U63241UP2023PTC100000 <span class="chip-note">company no.</span>
+					</button>
+				</div>
+			</div>
 
-      <p id="result-summary" class="result-summary" role="status" aria-live="polite"></p>
-      <div id="twin-banner" class="twin-banner" hidden></div>
-      <section id="results" class="results" aria-label="Search results"></section>
-      <div id="empty-state"></div>
-      <div class="show-more-wrap">
-        <button id="show-more" class="show-more" type="button" hidden>Show more results</button>
-      </div>
-    </main>
+			<dl class="stats" aria-label="Dataset summary">
+				<div>
+					<dt>Companies</dt>
+					<dd id="stat-companies">600</dd>
+				</div>
+				<div>
+					<dt>With former names</dt>
+					<dd id="stat-former">90</dd>
+				</div>
+				<div>
+					<dt>States covered</dt>
+					<dd id="stat-states">10</dd>
+				</div>
+				<div>
+					<dt>Active companies</dt>
+					<dd id="stat-active">—</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p>
-          Built for the FileSure AI Builder Internship project. The dataset is
-          600 fictional companies supplied with the brief — not real MCA records.
-        </p>
-        <p class="footer-note">Search runs entirely in your browser; nothing you type is sent anywhere.</p>
-      </div>
-    </footer>
+	<main class="container main">
+		<section class="filters" aria-label="Filters">
+			<div class="filter-group">
+				<label for="state-filter">State</label>
+				<select id="state-filter">
+					<option value="">All states</option>
+				</select>
+			</div>
+			<div class="filter-group filter-group-wide">
+				<span class="filter-label" id="status-label">Status</span>
+				<div class="status-chips" id="status-chips" role="group" aria-labelledby="status-label"></div>
+			</div>
+			<button id="clear-filters" class="clear-filters" type="button" hidden>
+				Clear filters
+			</button>
+		</section>
 
-    <script type="module" src="app.js"></script>
-  </body>
+		<p id="result-summary" class="result-summary" role="status" aria-live="polite"></p>
+		<div id="twin-banner" class="twin-banner" hidden></div>
+		<section id="results" class="results" aria-label="Search results"></section>
+		<div id="empty-state"></div>
+		<div class="show-more-wrap">
+			<button id="show-more" class="show-more" type="button" hidden>Show more results</button>
+		</div>
+	</main>
+
+	<footer class="footer">
+		<div class="container footer-inner">
+			<p>
+				Built for the FileSure AI Builder Internship project. The dataset is
+				600 fictional companies supplied with the brief — not real MCA records.
+			</p>
+			<p class="footer-note">Search runs entirely in your browser; nothing you type is sent anywhere.</p>
+		</div>
+	</footer>
+
+	<script type="module" src="app.js"></script>
+</body>
+
 </html>
