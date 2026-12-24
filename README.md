@@ -57,7 +57,7 @@ in the browser in a few milliseconds — no backend to deploy, break, or pay for
 and the page works for anyone without sign-in.
 
 - `index.html` — page structure
-- `styles.css` — all styling (FileSure navy/purple, responsive)
+- `styles.css` — all styling (black/white with FileSure purple, boxy and flat — no curves or gradients, Archivo Narrow, responsive)
 - `search.js` — pure search/ranking logic, no DOM, unit-tested
 - `app.js` — UI wiring: rendering, filters, URL state
 - `data/companies.csv` — the dataset as supplied with the brief
